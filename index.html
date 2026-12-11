@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntar</title>
+<style>
+  body { font: 20px -apple-system, system-ui, sans-serif; display: grid; place-items: center; min-height: 90vh; margin: 0; }
+  a { display: block; padding: 24px 40px; border-radius: 16px; background: #111; color: #fff; text-decoration: none; font-size: 24px; }
+</style>
+</head>
+<body>
+<a id="go" href="shortcuts://run-shortcut?name=Preguntar">Abrir «Preguntar»</a>
+<script>
+  // Pasa el texto dictado (?text=...) como entrada del atajo «Preguntar» y salta a Atajos.
+  // Si iOS pide confirmación o bloquea el salto automático, queda el botón.
+  const text = new URLSearchParams(location.search).get('text') || ''
+  let url = 'shortcuts://run-shortcut?name=Preguntar'
+  if (text) url += '&input=text&text=' + encodeURIComponent(text)
+  document.getElementById('go').href = url
+  location.href = url
+</script>
+</body>
+</html>
